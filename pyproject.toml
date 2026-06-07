@@ -1,0 +1,25 @@
+[tool.poetry]
+name = "orbital-elements"
+version = "0.1.0"
+description = "Fetch TLE history and export tabulated orbital elements for a NORAD catalog ID."
+authors = ["Aldo Aguilar <aldo.aguilar@berkeley.edu>"]
+license = "MIT"
+readme = "README.md"
+packages = [{ include = "orbital_elements" }]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.14"
+numpy = ">=1.26"
+pandas = ">=2.0"
+requests = ">=2.31"
+python-dotenv = ">=1.0"
+sgp4 = ">=2.23"
+matplotlib = ">=3.8"
+astropy = "^7.2.0"
+
+[tool.poetry.scripts]
+orbital-elements = "orbital_elements.main:main"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
