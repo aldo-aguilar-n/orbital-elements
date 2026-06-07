@@ -1,23 +1,49 @@
-# orbital-elements
+# Orbital Elements
 
-`orbital-elements` is a Poetry-managed Python CLI tool that fetches TLEs for a NORAD catalog ID and writes a CSV with one row per TLE. The output includes the TLE epoch, TLE/SGP4 mean orbital elements, and useful derived quantities such as period, semi-major axis, perigee/apogee altitude, simple J2-based precession-rate estimates, beta angle, and estimated eclipse duration.
+Poetry-managed Python CLI tool that fetches TLEs for a NORAD catalog ID and writes a CSV with one row per TLE. The output includes the TLE epoch, TLE/SGP4 mean orbital elements, and useful derived quantities such as period, semi-major axis, perigee/apogee altitude, simple J2-based precession-rate estimates, beta angle, and estimated eclipse duration.
 
-## Setup
+## Project layout
+
+```text
+orbital-elements/
+├── pyproject.toml
+├── LICENSE
+├── README.md
+├── .env.example
+└── orbital_elements/
+    ├── __init__.py
+    ├── __main__.py
+    └── main.py
+```
+
+## Install with Poetry
+
+From the project directory:
 
 ```bash
 poetry install
 ```
 
-Create a local `.env` file next to `.env.example`:
+## Create the `.env` file
 
-```env
-SPACE_TRACK_IDENTITY=your_spacetrack_email
-SPACE_TRACK_PASSWORD=your_spacetrack_password
+Historical closest-epoch TLE selection requires Space-Track GP_History access. Create a file named `.env` in the project directory:
+
+```bash
+cp .env.example .env
 ```
 
-Do not commit `.env`.
+Then edit `.env` so it contains your Space-Track credentials:
 
-## Usage
+```text
+SPACE_TRACK_IDENTITY=your@email.com
+SPACE_TRACK_PASSWORD=your_space_track_password
+```
+
+The app intentionally reads credentials from the project-local `.env` file.
+
+## Run
+
+Main usage:
 
 Fetch all available historical TLEs from Space-Track:
 
